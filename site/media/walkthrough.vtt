@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.583
+This is a pipeline that takes a commit from a
+laptop to a live page on AWS in under a
+
+2
+00:00:07.583 --> 00:00:13.536
+No manual build, no manual deploy, and no
+credentials left on the server.
+
+3
+00:00:14.236 --> 00:00:15.500
+You push to main.
+
+4
+00:00:15.500 --> 00:00:24.940
+GitHub receives the commit and starts a
+workflow on a fresh virtual machine, empty
+
+5
+00:00:25.640 --> 00:00:27.408
+Four gates run in order.
+
+6
+00:00:27.408 --> 00:00:33.226
+Static checks take about five seconds and fail
+a typo before anything is built.
+
+7
+00:00:33.226 --> 00:00:41.255
+Then the image is built and started, and five
+real routes must answer before it is allowed
+
+8
+00:00:41.255 --> 00:00:51.272
+The deploy follows, and finally a check from
+the public internet, because a check inside
+
+9
+00:00:51.972 --> 00:00:59.647
+Each image is tagged with the commit hash and
+stored in Amazon ECR, where tags are
+
+10
+00:00:59.647 --> 00:01:09.468
+The deploy travels through AWS Systems
+Manager: one command, one instance, no SSH
+
+11
+00:01:10.168 --> 00:01:16.986
+If the new container never becomes healthy,
+the previous image is restored automatically.
+
+12
+00:01:16.986 --> 00:01:18.365
+The site stays up.
+
+13
+00:01:18.365 --> 00:01:23.728
+But the run still fails, because a rollback is
+a recovery, not a pass.
+
+14
+00:01:24.428 --> 00:01:34.700
+The result is a portfolio site served from a
+container on a one gigabyte instance, replaced
+
+15
+00:01:35.400 --> 00:01:39.882
+Docker, GitHub Actions, ECR, EC2 and Systems
+Manager.
+
+16
+00:01:39.882 --> 00:01:46.224
+The diagrams, the code and a fifty one page
+handbook are in the repository.

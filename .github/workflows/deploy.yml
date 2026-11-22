@@ -46,7 +46,8 @@ jobs:
         run: |
           set -euo pipefail
           for f in Dockerfile site/index.html site/about.html site/style.css \
-                   site/assets/logo.svg site/resume.pdf scripts/smoke-test.sh \
+                   site/assets/logo.svg site/resume.pdf site/media/walkthrough.mp4 \
+                   site/media/poster.jpg site/media/walkthrough.vtt scripts/smoke-test.sh \
                    scripts/deploy-remote.sh; do
             if [ ! -f "$f" ]; then
               echo "::error::Required file missing: $f"

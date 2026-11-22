@@ -20,8 +20,9 @@
       <span>Balaji</span>
     </a>
     <nav aria-label="Sections">
-      <a href="index.html" aria-current="page">Work</a>
-      <a href="about.html">How it ships</a>
+       <a href="index.html" aria-current="page">Work</a>
+       <a href="#watch">Watch</a>
+       <a href="about.html">How it ships</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -98,9 +99,33 @@
         More write-ups are on the way. Each one follows the same format as above:
         what it does, what it cost, what broke.
       </p>
-    </section>
+     </section>
 
-    <!-- -------------------------------------------------------------- skills -->
+     <!-- --------------------------------------------------------------- watch -->
+     <section id="watch">
+       <h2>Watch it run</h2>
+       <p class="sub">
+         A 1:47 walkthrough of the pipeline that serves this page &mdash; the four
+         gates, the deploy through Systems Manager, and the rollback path. Captions
+         are on by default, because most people watch muted.
+       </p>
+       <figure class="film">
+         <video controls preload="metadata" poster="media/poster.jpg"
+                playsinline width="1280" height="720">
+           <source src="media/walkthrough.mp4" type="video/mp4" />
+           <track kind="captions" src="media/walkthrough.vtt" srclang="en"
+                  label="English" default />
+           Your browser cannot play this video &mdash;
+           <a href="media/walkthrough.mp4">download it instead</a>.
+         </video>
+         <figcaption>
+           Narrated by a synthesised voice. Every frame is drawn from this
+           repository&rsquo;s own diagrams, screenshots and pipeline timings.
+         </figcaption>
+       </figure>
+     </section>
+
+     <!-- -------------------------------------------------------------- skills -->
     <section id="skills">
       <h2>What I work with</h2>
       <div class="cols">

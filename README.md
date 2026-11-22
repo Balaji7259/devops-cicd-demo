@@ -9,6 +9,10 @@ A push to `main` builds a Docker image, tests it, publishes it to Amazon ECR, an
 replaces the container running on EC2. No manual build, no manual deploy, no
 credentials on the server.
 
+<a href="http://15.252.179.238/#watch"><img src="site/media/poster.jpg" width="520" alt="Watch the 1 minute 47 second walkthrough"></a>
+
+**▶ [Watch the walkthrough](http://15.252.179.238/#watch)** — 1:47, narrated, captions on by default. Every frame is drawn from this repository's own diagrams, screenshots and pipeline timings.
+
 **Live:** http://15.252.179.238 — health endpoint at `/healthz` returns `ok`.
 
 > The address is a static Elastic IP. It survives stop/start, so the URL above

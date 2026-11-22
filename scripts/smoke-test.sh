@@ -54,6 +54,9 @@ check /about.html
 check /style.css
 check /assets/logo.svg
 check /resume.pdf
+check /media/poster.jpg
+check /media/walkthrough.vtt
+check /media/walkthrough.mp4
 
 body=$(curl -fsS "http://localhost:${PORT}/healthz")
 if [ "${body}" != "ok" ]; then

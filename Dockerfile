@@ -26,6 +26,15 @@ COPY site/ /usr/share/nginx/html/
 # Nginx serves static files, so a plain text file IS a working endpoint.
 RUN printf 'ok\n' > /usr/share/nginx/html/healthz
 
+# Caption files need an explicit type. Nginx's bundled mime.types has no entry
+# for .vtt on this version, so it would be served as application/octet-stream
+# and browsers would silently ignore the <track> element -- captions simply not
+# appearing, with no error anywhere. Guarded so a future base image that already
+# maps it is left alone.
+RUN if ! grep -q "text/vtt" /etc/nginx/mime.types; then \
+        echo "    text/vtt             vtt;" >> /etc/nginx/mime.types; \
+    fi
+
 # Documentation only -- EXPOSE does not actually publish the port.
 # Ports are mapped at runtime with `docker run -p`.
 EXPOSE 80
